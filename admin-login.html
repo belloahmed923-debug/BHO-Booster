@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Admin Login | BHO BOOSTER</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;display:grid;place-items:center;background:#080d1a;color:#fff;font-family:Arial,sans-serif}
+.card{width:100%;max-width:440px;background:#111a2d;border:1px solid #26334b;border-radius:18px;padding:34px;box-shadow:0 24px 70px #0007}
+.brand{text-align:center;font-size:27px;font-weight:900;letter-spacing:1px}
+.brand span{color:#7184ff}
+.kicker{text-align:center;color:#9ba9c2;font-size:11px;letter-spacing:2px;font-weight:bold;margin-top:8px}
+h1{text-align:center;font-size:24px;margin:32px 0 8px}
+.intro{text-align:center;color:#9ba9c2;font-size:13px;line-height:1.6;margin-bottom:25px}
+label{display:block;font-size:13px;font-weight:bold;margin:17px 0 8px}
+input{width:100%;padding:14px;border:1px solid #34435d;border-radius:9px;background:#0b1425;color:white;font-size:15px;outline:none}
+input:focus{border-color:#7184ff}
+button{width:100%;padding:15px;border:0;border-radius:9px;background:linear-gradient(100deg,#526cf0,#8a72ff);color:white;font-weight:bold;font-size:14px;margin-top:23px;cursor:pointer}
+button:disabled{opacity:.6}
+.message{min-height:24px;text-align:center;font-size:13px;line-height:1.6;margin-top:17px;color:#9ba9c2}
+.security{margin-top:20px;padding:13px;border-radius:9px;background:#17243b;color:#aab9d5;font-size:12px;line-height:1.6}
+.back{text-align:center;margin-top:22px}
+.back a{color:#9baeff;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">BHO <span>BOOSTER</span></div>
+  <div class="kicker">SUPER ADMIN CONTROL PANEL</div>
+  <h1>Admin Sign In</h1>
+  <p class="intro">Sign in with your authorised administrator account.</p>
+
+  <form id="loginForm">
+    <label for="email">Admin email address</label>
+    <input id="email" type="email" autocomplete="username" placeholder="Enter admin email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+
+    <button id="submitButton" type="submit">Secure Admin Login</button>
+  </form>
+
+  <div class="message" id="message" aria-live="polite"></div>
+
+  <div class="security">
+    Security check: only an account with the <strong>super_admin</strong> role can enter the administration dashboard.
+  </div>
+
+  <div class="back"><a href="/">← Back to homepage</a></div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://zyabjlfufubjbdmsxjrf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1xuoedPrkiy1luaDpbkErQ_2gHLoQqF";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const form = document.getElementById("loginForm");
+const button = document.getElementById("submitButton");
+const messageBox = document.getElementById("message");
+
+function showMessage(text, error = false) {
+  messageBox.textContent = text;
+  messageBox.style.color = error ? "#ff929d" : "#8ce0b6";
+}
+
+async function verifyAdmin(session) {
+  if (!session || !session.user) {
+    showMessage("Please sign in.", true);
+    return false;
+  }
+
+  const { data, error } = await db
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", session.user.id)
+    .maybeSingle();
+
+  if (error) {
+    showMessage("Unable to verify administrator access. Please try again.", true);
+    await db.auth.signOut();
+    return false;
+  }
+
+  if (!data || data.role !== "super_admin") {
+    await db.auth.signOut();
+    showMessage("Access denied. This account is not authorised as a Super Admin.", true);
+    return false;
+  }
+
+  showMessage("Administrator verified. Opening dashboard...");
+  window.location.replace("/admin.html");
+  return true;
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  button.disabled = true;
+  button.textContent = "Verifying account...";
+  showMessage("");
+
+  try {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    await verifyAdmin(data.session);
+
+  } catch (error) {
+    showMessage(error.message || "Unable to sign in.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Secure Admin Login";
+  }
+});
+
+(async function() {
+  const { data: { session } } = await db.auth.getSession();
+  if (session) await verifyAdmin(session);
+})();
+</script>
+</body>
+</html>
