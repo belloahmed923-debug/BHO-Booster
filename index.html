@@ -25,9 +25,15 @@
       --line: rgba(255,255,255,.09);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       background: var(--bg);
@@ -36,7 +42,10 @@
       line-height: 1.6;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     .container {
       width: min(1160px, 90%);
@@ -57,7 +66,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8,11,24,.92);
+      background: rgba(8,11,24,.94);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
@@ -77,7 +86,9 @@
       letter-spacing: -1px;
     }
 
-    .logo span { color: var(--blue); }
+    .logo span {
+      color: var(--blue);
+    }
 
     .navlinks {
       display: flex;
@@ -87,7 +98,9 @@
       font-size: 14px;
     }
 
-    .navlinks a:hover { color: white; }
+    .navlinks a:hover {
+      color: white;
+    }
 
     .nav-actions {
       display: flex;
@@ -109,7 +122,9 @@
       transition: .2s ease;
     }
 
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
 
     .btn-primary {
       background: linear-gradient(110deg, var(--blue), var(--purple));
@@ -225,9 +240,12 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 28px;
+      gap: 10px;
     }
 
-    .dashboard-top small { color: var(--muted); }
+    .dashboard-top small {
+      color: var(--muted);
+    }
 
     .live {
       font-size: 11px;
@@ -244,7 +262,10 @@
       margin: 6px 0;
     }
 
-    .growth-label { color: var(--muted); font-size: 13px; }
+    .growth-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
 
     .chart {
       height: 135px;
@@ -277,8 +298,15 @@
       padding: 14px;
     }
 
-    .mini-stat strong { display: block; font-size: 17px; }
-    .mini-stat span { color: var(--muted); font-size: 11px; }
+    .mini-stat strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 11px;
+    }
 
     .trust-strip {
       border-top: 1px solid var(--line);
@@ -294,10 +322,19 @@
       text-align: center;
     }
 
-    .trust-item strong { display: block; font-size: 14px; }
-    .trust-item span { color: var(--muted); font-size: 12px; }
+    .trust-item strong {
+      display: block;
+      font-size: 14px;
+    }
 
-    section { padding: 85px 0; }
+    .trust-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 85px 0;
+    }
 
     .section-heading {
       max-width: 650px;
@@ -347,9 +384,24 @@
       margin-bottom: 19px;
     }
 
-    .service-card h3 { font-size: 19px; margin-bottom: 10px; }
-    .service-card p { color: var(--muted); font-size: 13px; min-height: 62px; }
-    .service-link { display: inline-block; color: #91aaff; font-size: 13px; font-weight: 700; margin-top: 17px; }
+    .service-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 62px;
+    }
+
+    .service-link {
+      display: inline-block;
+      color: #91aaff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 17px;
+    }
 
     .promo {
       background: linear-gradient(115deg, #182b62, #34245f 65%, #172b4c);
@@ -362,8 +414,16 @@
       gap: 30px;
     }
 
-    .promo h2 { font-size: clamp(27px, 4vw, 39px); margin-bottom: 12px; }
-    .promo p { color: #d0d8f5; max-width: 600px; font-size: 14px; }
+    .promo h2 {
+      font-size: clamp(27px, 4vw, 39px);
+      margin-bottom: 12px;
+    }
+
+    .promo p {
+      color: #d0d8f5;
+      max-width: 600px;
+      font-size: 14px;
+    }
 
     .steps-grid {
       display: grid;
@@ -390,8 +450,15 @@
       margin-bottom: 18px;
     }
 
-    .step h3 { font-size: 18px; margin-bottom: 8px; }
-    .step p { color: var(--muted); font-size: 13px; }
+    .step h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 13px;
+    }
 
     .bottom-cta {
       text-align: center;
@@ -401,8 +468,16 @@
       background: radial-gradient(circle at top, rgba(85,119,255,.2), transparent 65%), var(--panel);
     }
 
-    .bottom-cta h2 { font-size: clamp(30px, 4vw, 43px); margin-bottom: 15px; }
-    .bottom-cta p { color: var(--muted); margin: 0 auto 25px; max-width: 550px; }
+    .bottom-cta h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin: 15px 0;
+    }
+
+    .bottom-cta p {
+      color: var(--muted);
+      margin: 0 auto 25px;
+      max-width: 550px;
+    }
 
     footer {
       border-top: 1px solid var(--line);
@@ -419,13 +494,32 @@
       flex-wrap: wrap;
     }
 
-    .footer-links { display: flex; gap: 20px; }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
     @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .hero { padding: 75px 0 65px; }
-      .hero-card { max-width: 550px; width: 100%; margin: auto; }
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      .hero-card {
+        max-width: 550px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .navlinks {
         display: none;
         position: absolute;
@@ -438,27 +532,89 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      .navlinks.show { display: flex; }
-      .menu-toggle { display: block; }
-      .nav-actions .btn-outline { display: none; }
+
+      .navlinks.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-actions .btn-outline {
+        display: none;
+      }
     }
 
     @media (max-width: 560px) {
-      .logo { font-size: 20px; }
-      .navbar { min-height: 68px; }
-      .navlinks { top: 68px; }
-      h1 { letter-spacing: -2px; }
-      .hero-copy { font-size: 15px; }
-      .hero-buttons .btn { width: 100%; }
-      .hero-card { padding: 20px; }
-      .growth-number { font-size: 35px; }
-      .trust-grid { grid-template-columns: 1fr; gap: 17px; }
-      .services-grid, .steps-grid { grid-template-columns: 1fr; }
-      .service-card p { min-height: auto; }
-      .promo { padding: 30px 23px; flex-direction: column; align-items: flex-start; }
-      .promo .btn { width: 100%; }
-      section { padding: 65px 0; }
-      .footer-inner { flex-direction: column; text-align: center; }
+      .logo {
+        font-size: 20px;
+      }
+
+      .navbar {
+        min-height: 68px;
+      }
+
+      .navlinks {
+        top: 68px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-copy {
+        font-size: 15px;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .hero-card {
+        padding: 20px;
+      }
+
+      .growth-number {
+        font-size: 35px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .services-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card p {
+        min-height: auto;
+      }
+
+      .promo {
+        padding: 30px 23px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .promo .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -471,7 +627,7 @@
 
   <header>
     <div class="container navbar">
-      <a href="#" class="logo">BHO <span>BOOSTER.</span></a>
+      <a href="#home" class="logo">BHO <span>BOOSTER.</span></a>
 
       <nav class="navlinks" id="navlinks">
         <a href="#home">Home</a>
@@ -481,19 +637,26 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#login" class="btn btn-outline">Log In</a>
-        <a href="#services" class="btn btn-primary">Get Started</a>
+        <a href="auth.html" class="btn btn-outline">Log In</a>
+        <a href="auth.html" class="btn btn-primary">Get Started</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
       </div>
     </div>
   </header>
 
   <main>
+
     <section class="hero" id="home">
       <div class="container hero-grid">
+
         <div>
           <div class="eyebrow">✦ Your digital growth partner</div>
-          <h1>Make Your Brand <span class="gradient-text">Impossible to Ignore.</span></h1>
+
+          <h1>
+            Make Your Brand
+            <span class="gradient-text">Impossible to Ignore.</span>
+          </h1>
+
           <p class="hero-copy">
             Take your online presence to the next level. BHO BOOSTER connects creators,
             entrepreneurs and businesses with smart social media marketing and digital
@@ -505,7 +668,9 @@
             <a href="#how" class="btn btn-outline">How It Works</a>
           </div>
 
-          <div class="hero-note">Smart promotion. Real strategy. Better visibility.</div>
+          <div class="hero-note">
+            Smart promotion. Real strategy. Better visibility.
+          </div>
         </div>
 
         <div class="hero-card">
@@ -519,7 +684,9 @@
 
           <div class="growth-label">Your next big opportunity</div>
           <div class="growth-number">GO <span class="gradient-text">BIGGER.</span></div>
-          <div class="growth-label">Build visibility across the platforms that matter.</div>
+          <div class="growth-label">
+            Build visibility across the platforms that matter.
+          </div>
 
           <div class="chart" aria-label="Decorative growth chart">
             <div class="bar" style="height:28%"></div>
@@ -542,6 +709,7 @@
             </div>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -551,10 +719,12 @@
           <strong>🎯 Targeted Promotion</strong>
           <span>Reach the right audience</span>
         </div>
+
         <div class="trust-item">
           <strong>📊 Smart Strategies</strong>
           <span>Make informed decisions</span>
         </div>
+
         <div class="trust-item">
           <strong>🤝 Human Support</strong>
           <span>Help when you need it</span>
@@ -564,54 +734,83 @@
 
     <section id="services">
       <div class="container">
+
         <div class="section-heading">
           <div class="eyebrow">What we do</div>
-          <h2>Everything Your Brand Needs to <span class="gradient-text">Grow.</span></h2>
-          <p>Choose the digital marketing solution that matches your goals. More services and packages will be available in your customer dashboard.</p>
+
+          <h2>
+            Everything Your Brand Needs to
+            <span class="gradient-text">Grow.</span>
+          </h2>
+
+          <p>
+            Choose the digital marketing solution that matches your goals.
+            More services and packages will be available in your customer dashboard.
+          </p>
         </div>
 
         <div class="services-grid">
+
           <article class="service-card">
             <div class="service-icon">📸</div>
             <h3>Instagram Promotion</h3>
-            <p>Build awareness, reach new audiences and promote your Instagram content with strategic campaigns.</p>
-            <a href="#login" class="service-link">Explore service →</a>
+            <p>
+              Build awareness, reach new audiences and promote your Instagram
+              content with strategic campaigns.
+            </p>
+            <a href="auth.html" class="service-link">Explore service →</a>
           </article>
 
           <article class="service-card">
             <div class="service-icon">🎵</div>
             <h3>TikTok Marketing</h3>
-            <p>Give your videos and brand campaigns more visibility through targeted TikTok promotion.</p>
-            <a href="#login" class="service-link">Explore service →</a>
+            <p>
+              Give your videos and brand campaigns more visibility through
+              targeted TikTok promotion.
+            </p>
+            <a href="auth.html" class="service-link">Explore service →</a>
           </article>
 
           <article class="service-card">
             <div class="service-icon">▶️</div>
             <h3>YouTube Promotion</h3>
-            <p>Promote your videos, channel and original content to audiences interested in your niche.</p>
-            <a href="#login" class="service-link">Explore service →</a>
+            <p>
+              Promote your videos, channel and original content to audiences
+              interested in your niche.
+            </p>
+            <a href="auth.html" class="service-link">Explore service →</a>
           </article>
 
           <article class="service-card">
             <div class="service-icon">📢</div>
             <h3>Facebook Advertising</h3>
-            <p>Plan advertising campaigns designed to introduce your products and services to potential customers.</p>
-            <a href="#login" class="service-link">Explore service →</a>
+            <p>
+              Plan advertising campaigns designed to introduce your products
+              and services to potential customers.
+            </p>
+            <a href="auth.html" class="service-link">Explore service →</a>
           </article>
 
           <article class="service-card">
             <div class="service-icon">💼</div>
             <h3>Business Promotion</h3>
-            <p>Put your business in front of more people with practical digital visibility campaigns.</p>
-            <a href="#login" class="service-link">Explore service →</a>
+            <p>
+              Put your business in front of more people with practical
+              digital visibility campaigns.
+            </p>
+            <a href="auth.html" class="service-link">Explore service →</a>
           </article>
 
           <article class="service-card">
             <div class="service-icon">💡</div>
             <h3>Content & Growth Strategy</h3>
-            <p>Get guidance on content planning, audience engagement and building a stronger online presence.</p>
-            <a href="#login" class="service-link">Explore service →</a>
+            <p>
+              Get guidance on content planning, audience engagement and
+              building a stronger online presence.
+            </p>
+            <a href="auth.html" class="service-link">Explore service →</a>
           </article>
+
         </div>
       </div>
     </section>
@@ -619,68 +818,119 @@
     <section id="about">
       <div class="container">
         <div class="promo">
+
           <div>
-            <h2>Your Business Has Potential.<br>Let's Put It in the Spotlight.</h2>
-            <p>Whether you're a content creator, small business owner, artist or growing brand, BHO BOOSTER is built to help you take the next step online.</p>
+            <h2>
+              Your Business Has Potential.<br>
+              Let's Put It in the Spotlight.
+            </h2>
+
+            <p>
+              Whether you're a content creator, small business owner, artist
+              or growing brand, BHO BOOSTER is built to help you take the
+              next step online.
+            </p>
           </div>
-          <a href="#login" class="btn btn-primary">Start Your Journey →</a>
+
+          <a href="auth.html" class="btn btn-primary">
+            Start Your Journey →
+          </a>
+
         </div>
       </div>
     </section>
 
     <section id="how">
       <div class="container">
+
         <div class="section-heading">
           <div class="eyebrow">Simple process</div>
-          <h2>How It <span class="gradient-text">Works.</span></h2>
-          <p>Getting started with BHO BOOSTER will be simple and straightforward.</p>
+
+          <h2>
+            How It <span class="gradient-text">Works.</span>
+          </h2>
+
+          <p>
+            Getting started with BHO BOOSTER is simple and straightforward.
+          </p>
         </div>
 
         <div class="steps-grid">
+
           <div class="step">
             <div class="step-number">01</div>
             <h3>Create Your Account</h3>
-            <p>Register to access your personal customer dashboard and available services.</p>
+            <p>
+              Register to access your personal customer dashboard
+              and available services.
+            </p>
           </div>
+
           <div class="step">
             <div class="step-number">02</div>
             <h3>Choose Your Service</h3>
-            <p>Select a promotion or advertising service that suits your business goals.</p>
+            <p>
+              Select a promotion or advertising service that suits
+              your business goals.
+            </p>
           </div>
+
           <div class="step">
             <div class="step-number">03</div>
             <h3>Track Your Progress</h3>
-            <p>Manage your requests and follow updates from your customer dashboard.</p>
+            <p>
+              Manage your requests and follow updates from your
+              customer dashboard.
+            </p>
           </div>
+
         </div>
       </div>
     </section>
 
-    <section id="login">
+    <section id="join">
       <div class="container">
         <div class="bottom-cta">
+
           <div class="eyebrow">Your next move starts here</div>
-          <h2>Ready to <span class="gradient-text">Boost Your Brand?</span></h2>
-          <p>Join BHO BOOSTER and get ready to manage your digital promotion from one place.</p>
-          <a href="mailto:hello@bhobooster.com?subject=BHO%20BOOSTER%20Account%20Enquiry" class="btn btn-primary">Contact Us to Get Started →</a>
-          <p style="font-size:11px;margin-top:15px;margin-bottom:0;">Customer registration and dashboard access are coming soon.</p>
+
+          <h2>
+            Ready to <span class="gradient-text">Boost Your Brand?</span>
+          </h2>
+
+          <p>
+            Join BHO BOOSTER and get ready to manage your digital
+            promotion from one place.
+          </p>
+
+          <a href="auth.html" class="btn btn-primary">
+            Create Your Account →
+          </a>
+
         </div>
       </div>
     </section>
+
   </main>
 
   <footer>
     <div class="container footer-inner">
+
       <div>
-        <a href="#" class="logo">BHO <span>BOOSTER.</span></a>
-        <div style="margin-top:8px;">© <span id="year"></span> BHO BOOSTER. All rights reserved.</div>
+        <a href="#home" class="logo">BHO <span>BOOSTER.</span></a>
+        <div style="margin-top:8px;">
+          © <span id="year"></span> BHO BOOSTER. All rights reserved.
+        </div>
       </div>
+
       <div class="footer-links">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="mailto:hello@bhobooster.com">Contact</a>
+        <a href="auth.html">Customer Login</a>
       </div>
+
     </div>
   </footer>
 
