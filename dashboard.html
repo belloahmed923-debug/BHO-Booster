@@ -8,53 +8,27 @@
 <title>Customer Dashboard | BHO BOOSTER</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
-  --navy:#101b35;
-  --navy2:#182746;
-  --blue:#3867e8;
-  --blue-light:#edf2ff;
-  --bg:#f4f6fb;
-  --white:#fff;
-  --text:#202b42;
-  --muted:#8290a8;
-  --border:#e8ecf3;
-  --green:#159b72;
-}
+:root{--navy:#101b35;--navy2:#182746;--blue:#3867e8;--blue-light:#edf2ff;--bg:#f4f6fb;--white:#fff;--text:#202b42;--muted:#8290a8;--border:#e8ecf3;--green:#159b72}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
-button{font:inherit;cursor:pointer}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 .app{min-height:100vh;display:flex}
-.sidebar{
-  width:255px;background:var(--navy);color:white;
-  min-height:100vh;padding:28px 18px;position:fixed;
-  top:0;bottom:0;left:0;z-index:20;
-  display:flex;flex-direction:column;
-}
+.sidebar{width:255px;background:var(--navy);color:white;min-height:100vh;padding:28px 18px;position:fixed;inset:0 auto 0 0;z-index:20;display:flex;flex-direction:column}
 .brand{font-family:Manrope,sans-serif;font-size:23px;font-weight:800;letter-spacing:-1px;padding:0 12px 35px}
 .brand span{color:#82a3ff}
 .menu-label{font-size:10px;color:#8291b1;font-weight:700;letter-spacing:1.5px;padding:0 13px;margin:15px 0 10px}
-.nav-btn{
-  display:flex;align-items:center;gap:13px;width:100%;
-  padding:13px 14px;margin:3px 0;border:0;border-radius:9px;
-  color:#aebbd3;background:transparent;text-align:left;
-  font-size:13px;font-weight:600;transition:.2s
-}
+.nav-btn{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;margin:3px 0;border:0;border-radius:9px;color:#aebbd3;background:transparent;text-align:left;font-size:13px;font-weight:600}
 .nav-btn:hover,.nav-btn.active{background:#25395f;color:white}
 .nav-icon{width:20px;text-align:center;font-size:17px}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #293956;padding-top:18px}
 .sidebar-bottom p{font-size:11px;color:#8796b2;padding:0 12px;margin-top:14px}
 .main{margin-left:255px;width:calc(100% - 255px);min-height:100vh}
-.topbar{
-  height:76px;background:white;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 38px;position:sticky;top:0;z-index:10
-}
-.topbar-left{display:flex;align-items:center;gap:14px}
+.topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:10}
+.topbar-left,.user-area{display:flex;align-items:center;gap:14px}
 .topbar h2{font-family:Manrope,sans-serif;font-size:18px}
 .topbar small{color:var(--muted);font-size:12px}
-.user-area{display:flex;align-items:center;gap:12px}
 .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--blue-light);color:var(--blue);font-weight:800}
 .user-name{font-size:12px;font-weight:700}
 .user-email{font-size:11px;color:var(--muted);margin-top:2px}
@@ -64,13 +38,9 @@ button{font:inherit;cursor:pointer}
 .welcome h1{font-family:Manrope,sans-serif;font-size:27px;letter-spacing:-1px}
 .welcome p{font-size:13px;color:var(--muted);margin-top:6px}
 .status{background:#e6f7f0;color:var(--green);padding:8px 13px;border-radius:30px;font-size:11px;font-weight:700}
-.section{display:none}
-.section.active{display:block}
+.section{display:none}.section.active{display:block}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px}
-.stat-card,.panel,.service-card{
-  background:white;border:1px solid var(--border);border-radius:13px;
-  box-shadow:0 3px 14px rgba(24,39,70,.025)
-}
+.stat-card,.panel,.service-card{background:white;border:1px solid var(--border);border-radius:13px;box-shadow:0 3px 14px rgba(24,39,70,.025)}
 .stat-card{padding:21px}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat-label{font-size:12px;color:var(--muted);font-weight:600}
@@ -82,13 +52,13 @@ button{font:inherit;cursor:pointer}
 .panel-heading h3{font-family:Manrope,sans-serif;font-size:16px}
 .panel-heading p{font-size:11px;color:var(--muted);margin-top:4px}
 .btn{border:0;border-radius:8px;padding:10px 15px;font-size:12px;font-weight:700}
-.btn-primary{background:var(--blue);color:white}
-.btn-primary:hover{background:#2855ce}
+.btn-primary{background:var(--blue);color:white}.btn-primary:hover{background:#2855ce}
 .btn-light{background:var(--blue-light);color:var(--blue)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .empty-state{text-align:center;padding:35px 15px}
 .empty-icon{font-size:32px;margin-bottom:12px}
 .empty-state h4{font-family:Manrope,sans-serif;font-size:15px;margin-bottom:7px}
-.empty-state p{font-size:12px;color:var(--muted);max-width:390px;margin:auto}
+.empty-state p{font-size:12px;color:var(--muted);max-width:430px;margin:auto;line-height:1.6}
 .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .service-card{padding:22px}
 .service-icon{width:43px;height:43px;border-radius:11px;background:var(--blue-light);display:grid;place-items:center;font-size:21px;margin-bottom:17px}
@@ -101,260 +71,287 @@ button{font:inherit;cursor:pointer}
 .profile-row strong{font-size:13px;overflow-wrap:anywhere}
 .notice{background:#f0f4ff;border:1px solid #dce6ff;color:#425d9c;border-radius:10px;padding:15px;font-size:12px;line-height:1.6;margin-bottom:20px}
 .footer{text-align:center;font-size:11px;color:#9aa5b8;margin-top:35px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;background:white;color:var(--text);font-size:13px;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.field textarea{min-height:95px;resize:vertical}
+.form-message{font-size:12px;margin-top:12px;line-height:1.5}
+.order-item{padding:17px 0;border-bottom:1px solid var(--border)}
+.order-item:last-child{border-bottom:0}
+.order-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.order-item h4{font-size:14px;margin-bottom:5px}
+.order-item p{font-size:11px;color:var(--muted);line-height:1.6}
+.order-status{font-size:10px;font-weight:800;text-transform:uppercase;background:#fff4df;color:#9a6a10;padding:6px 9px;border-radius:20px;white-space:nowrap}
 #loading{padding:100px 20px;text-align:center;color:var(--muted);font-size:14px}
 #appContent{display:none}
-@media(max-width:950px){
- .services-grid{grid-template-columns:repeat(2,1fr)}
- .content{padding:28px 23px}
- .topbar{padding:0 23px}
-}
-@media(max-width:700px){
- .sidebar{transform:translateX(-100%);transition:.25s}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0;width:100%}
- .menu-toggle{display:block}
- .topbar{height:68px;padding:0 17px}
- .content{padding:25px 16px 40px}
- .stats{grid-template-columns:1fr}
- .services-grid{grid-template-columns:1fr}
- .welcome{align-items:flex-start;flex-direction:column}
- .welcome h1{font-size:23px}
- .user-email{display:none}
-}
+@media(max-width:950px){.services-grid{grid-template-columns:repeat(2,1fr)}.content{padding:28px 23px}.topbar{padding:0 23px}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{height:68px;padding:0 17px}.content{padding:25px 16px 40px}.stats{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:23px}.user-email{display:none}}
 </style>
 </head>
-
 <body>
 <div id="loading">Loading your BHO BOOSTER account...</div>
 
 <div class="app" id="appContent">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">BHO <span>BOOSTER.</span></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">BHO <span>BOOSTER.</span></div>
+  <div class="menu-label">MAIN MENU</div>
+  <button class="nav-btn active" data-section="overview"><span class="nav-icon">▦</span> Overview</button>
+  <button class="nav-btn" data-section="services"><span class="nav-icon">✦</span> Available Services</button>
+  <button class="nav-btn" data-section="orders"><span class="nav-icon">▤</span> My Orders</button>
+  <div class="menu-label">MY ACCOUNT</div>
+  <button class="nav-btn" data-section="wallet"><span class="nav-icon">◈</span> My Wallet</button>
+  <button class="nav-btn" data-section="transactions"><span class="nav-icon">↔</span> Transactions</button>
+  <button class="nav-btn" data-section="profile"><span class="nav-icon">◎</span> My Profile</button>
+  <div class="sidebar-bottom">
+    <button class="nav-btn" id="logoutButton"><span class="nav-icon">↪</span> Log Out</button>
+    <p>© 2026 BHO BOOSTER<br>Customer Portal</p>
+  </div>
+</aside>
 
-    <div class="menu-label">MAIN MENU</div>
-    <button class="nav-btn active" data-section="overview"><span class="nav-icon">▦</span> Overview</button>
-    <button class="nav-btn" data-section="services"><span class="nav-icon">✦</span> Available Services</button>
-    <button class="nav-btn" data-section="orders"><span class="nav-icon">▤</span> My Orders</button>
+<main class="main">
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <div><h2 id="pageTitle">Overview</h2><small>Customer portal</small></div>
+  </div>
+  <div class="user-area">
+    <div class="avatar" id="avatar">B</div>
+    <div><div class="user-name" id="headerName">Customer</div><div class="user-email" id="headerEmail"></div></div>
+  </div>
+</header>
 
-    <div class="menu-label">MY ACCOUNT</div>
-    <button class="nav-btn" data-section="wallet"><span class="nav-icon">◈</span> My Wallet</button>
-    <button class="nav-btn" data-section="transactions"><span class="nav-icon">↔</span> Transactions</button>
-    <button class="nav-btn" data-section="profile"><span class="nav-icon">◎</span> My Profile</button>
+<div class="content">
+<section id="overview" class="section active">
+  <div class="welcome">
+    <div><h1>Welcome back, <span id="welcomeName">Customer</span>!</h1><p>Here's your BHO BOOSTER account at a glance.</p></div>
+    <div class="status">● ACCOUNT ACTIVE</div>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Orders</span><span class="stat-icon">▤</span></div><div class="stat-value" id="totalOrders">0</div><div class="stat-note">Your submitted orders</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">Wallet Balance</span><span class="stat-icon">◈</span></div><div class="stat-value">₦0.00</div><div class="stat-note">Wallet not yet activated</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">Account Status</span><span class="stat-icon">✓</span></div><div class="stat-value" style="font-size:21px;color:var(--green)">Active</div><div class="stat-note">Your account is connected</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Recent Activity</h3><p>Your latest account activity will appear here.</p></div></div>
+    <div class="empty-state"><div class="empty-icon">📋</div><h4 id="activityTitle">No activity yet</h4><p id="activityText">When you place an order, updates will appear here.</p></div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Explore Our Services</h3><p>Find the right solution for your brand.</p></div><button class="btn btn-light" onclick="showSection('services')">View all</button></div>
+    <div class="services-grid" id="homeServices"></div>
+  </div>
+</section>
 
-    <div class="sidebar-bottom">
-      <button class="nav-btn" id="logoutButton"><span class="nav-icon">↪</span> Log Out</button>
-      <p>© 2026 BHO BOOSTER<br>Customer Portal</p>
-    </div>
-  </aside>
+<section id="services" class="section">
+  <div class="welcome"><div><h1>Available Services</h1><p>Explore promotion and advertising solutions.</p></div></div>
+  <div class="notice">Only services activated by BHO BOOSTER will be available for requests. Pricing and campaign details will be confirmed before any paid work begins.</div>
+  <div class="services-grid" id="servicesGrid">
+    <div class="panel">Loading service catalogue...</div>
+  </div>
+</section>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-        <div>
-          <h2 id="pageTitle">Overview</h2>
-          <small>Customer portal</small>
-        </div>
-      </div>
-      <div class="user-area">
-        <div class="avatar" id="avatar">B</div>
-        <div>
-          <div class="user-name" id="headerName">Customer</div>
-          <div class="user-email" id="headerEmail"></div>
-        </div>
-      </div>
-    </header>
+<section id="orders" class="section">
+  <div class="welcome"><div><h1>My Orders</h1><p>View and follow your promotion requests.</p></div><button class="btn btn-primary" onclick="showSection('services')">Explore services</button></div>
+  <div class="panel"><div id="ordersList"><div class="empty-state"><div class="empty-icon">📦</div><h4>Loading orders...</h4></div></div></div>
+</section>
 
-    <div class="content">
-      <div id="overview" class="section active">
-        <div class="welcome">
-          <div>
-            <h1>Welcome back, <span id="welcomeName">Customer</span>!</h1>
-            <p>Here's your BHO BOOSTER account at a glance.</p>
-          </div>
-          <div class="status">● ACCOUNT ACTIVE</div>
-        </div>
+<section id="wallet" class="section">
+  <div class="welcome"><div><h1>My Wallet</h1><p>Manage your account funds.</p></div></div>
+  <div class="notice">Wallet deposits and withdrawals are not active yet. Your balance will only change after a verified transaction.</div>
+  <div class="panel"><div class="stat-label">Available Balance</div><div class="stat-value">₦0.00</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Your wallet is ready for future activation.</p></div>
+</section>
 
-        <div class="stats">
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-label">Total Orders</span><span class="stat-icon">▤</span></div>
-            <div class="stat-value">0</div>
-            <div class="stat-note">Your submitted orders</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-label">Wallet Balance</span><span class="stat-icon">◈</span></div>
-            <div class="stat-value">₦0.00</div>
-            <div class="stat-note">No wallet transactions yet</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-label">Account Status</span><span class="stat-icon">✓</span></div>
-            <div class="stat-value" style="font-size:21px;color:var(--green)">Active</div>
-            <div class="stat-note">Your account is connected</div>
-          </div>
-        </div>
+<section id="transactions" class="section">
+  <div class="welcome"><div><h1>Transactions</h1><p>Review your payment and wallet history.</p></div></div>
+  <div class="panel"><div class="empty-state"><div class="empty-icon">↔</div><h4>No transactions yet</h4><p>Your verified payments and wallet transactions will appear here.</p></div></div>
+</section>
 
-        <div class="panel">
-          <div class="panel-heading">
-            <div><h3>Recent Activity</h3><p>Your latest account activity will appear here.</p></div>
-          </div>
-          <div class="empty-state">
-            <div class="empty-icon">📋</div>
-            <h4>No activity yet</h4>
-            <p>When you place an order or make a transaction, updates will appear here.</p>
-          </div>
-        </div>
+<section id="profile" class="section">
+  <div class="welcome"><div><h1>My Profile</h1><p>Your registered account information.</p></div></div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Personal Information</h3><p>Your profile details from registration.</p></div></div>
+    <div class="profile-row"><label>Full Name</label><strong id="profileName">Loading...</strong></div>
+    <div class="profile-row"><label>Email Address</label><strong id="profileEmail">Loading...</strong></div>
+    <div class="profile-row"><label>Account ID</label><strong id="profileId">Loading...</strong></div>
+    <div class="profile-row"><label>Account Status</label><strong style="color:var(--green)">Active</strong></div>
+  </div>
+</section>
 
-        <div class="panel">
-          <div class="panel-heading">
-            <div><h3>Explore Our Services</h3><p>Find the right solution for your brand.</p></div>
-            <button class="btn btn-light" onclick="showSection('services')">View all</button>
-          </div>
-          <div class="services-grid">
-            <div class="service-card"><div class="service-icon">📸</div><h3>Instagram Promotion</h3><p>Promote your content and reach relevant audiences.</p><button class="btn btn-primary" onclick="showSection('services')">Explore</button></div>
-            <div class="service-card"><div class="service-icon">🎵</div><h3>TikTok Marketing</h3><p>Give your content and campaigns more visibility.</p><button class="btn btn-primary" onclick="showSection('services')">Explore</button></div>
-            <div class="service-card"><div class="service-icon">▶️</div><h3>YouTube Promotion</h3><p>Promote your videos and channel to new audiences.</p><button class="btn btn-primary" onclick="showSection('services')">Explore</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="services" class="section">
-        <div class="welcome"><div><h1>Available Services</h1><p>Explore promotion and advertising solutions.</p></div></div>
-        <div class="notice">Service ordering is being prepared. You can explore the available categories now; ordering and pricing will be activated when the service catalogue is connected.</div>
-        <div class="services-grid">
-          <div class="service-card"><div class="service-icon">📸</div><h3>Instagram Promotion</h3><p>Campaigns to help your Instagram content reach relevant audiences.</p><button class="btn btn-light" disabled>Coming soon</button></div>
-          <div class="service-card"><div class="service-icon">🎵</div><h3>TikTok Marketing</h3><p>Promotion support for creators, videos and brands.</p><button class="btn btn-light" disabled>Coming soon</button></div>
-          <div class="service-card"><div class="service-icon">▶️</div><h3>YouTube Promotion</h3><p>Campaign support for videos and channel visibility.</p><button class="btn btn-light" disabled>Coming soon</button></div>
-          <div class="service-card"><div class="service-icon">📢</div><h3>Facebook Advertising</h3><p>Advertising campaigns for products, services and businesses.</p><button class="btn btn-light" disabled>Coming soon</button></div>
-          <div class="service-card"><div class="service-icon">💼</div><h3>Business Promotion</h3><p>Digital visibility support for growing businesses.</p><button class="btn btn-light" disabled>Coming soon</button></div>
-          <div class="service-card"><div class="service-icon">💡</div><h3>Growth Strategy</h3><p>Content planning and practical digital growth guidance.</p><button class="btn btn-light" disabled>Coming soon</button></div>
-        </div>
-      </div>
-
-      <div id="orders" class="section">
-        <div class="welcome"><div><h1>My Orders</h1><p>View and follow your promotion requests.</p></div></div>
-        <div class="panel">
-          <div class="empty-state"><div class="empty-icon">📦</div><h4>No orders yet</h4><p>Your submitted service orders and their progress will appear here.</p></div>
-        </div>
-      </div>
-
-      <div id="wallet" class="section">
-        <div class="welcome"><div><h1>My Wallet</h1><p>Manage your account funds.</p></div></div>
-        <div class="notice">Wallet deposits and withdrawals are not active yet. Your balance will only change after a verified transaction.</div>
-        <div class="panel">
-          <div class="stat-label">Available Balance</div>
-          <div class="stat-value">₦0.00</div>
-          <p style="font-size:12px;color:var(--muted);margin-top:8px">Your wallet is ready for future activation.</p>
-        </div>
-      </div>
-
-      <div id="transactions" class="section">
-        <div class="welcome"><div><h1>Transactions</h1><p>Review your payment and wallet history.</p></div></div>
-        <div class="panel">
-          <div class="empty-state"><div class="empty-icon">↔</div><h4>No transactions yet</h4><p>Your verified payments and wallet transactions will appear here.</p></div>
-        </div>
-      </div>
-
-      <div id="profile" class="section">
-        <div class="welcome"><div><h1>My Profile</h1><p>Your registered account information.</p></div></div>
-        <div class="panel">
-          <div class="panel-heading"><div><h3>Personal Information</h3><p>Your profile details from registration.</p></div></div>
-          <div class="profile-row"><label>Full Name</label><strong id="profileName">Loading...</strong></div>
-          <div class="profile-row"><label>Email Address</label><strong id="profileEmail">Loading...</strong></div>
-          <div class="profile-row"><label>Account ID</label><strong id="profileId">Loading...</strong></div>
-          <div class="profile-row"><label>Account Status</label><strong style="color:var(--green)">Active</strong></div>
-        </div>
-      </div>
-
-      <div class="footer">© 2026 BHO BOOSTER. All rights reserved.</div>
-    </div>
-  </main>
+<div class="footer">© 2026 BHO BOOSTER. All rights reserved.</div>
+</div>
+</main>
 </div>
 
 <script>
-const SUPABASE_URL = 'https://zyabjlfufubjbdmsxjrf.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_1xuoedPrkiy1luaDpbkErQ_2gHLoQqF';
+const SUPABASE_URL='https://zyabjlfufubjbdmsxjrf.supabase.co';
+const SUPABASE_KEY='sb_publishable_1xuoedPrkiy1luaDpbkErQ_2gHLoQqF';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+let serviceCache=[];
 
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const titles={overview:'Overview',services:'Available Services',orders:'My Orders',wallet:'My Wallet',transactions:'Transactions',profile:'My Profile'};
+const icons={'Instagram':'📸','TikTok':'🎵','YouTube':'▶️','Facebook':'📢','Business':'💼','Strategy':'💡'};
 
-const titles = {
-  overview:'Overview',
-  services:'Available Services',
-  orders:'My Orders',
-  wallet:'My Wallet',
-  transactions:'Transactions',
-  profile:'My Profile'
-};
-
-function showSection(sectionName){
-  document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
-  const selected = document.getElementById(sectionName);
-  if(selected) selected.classList.add('active');
-
-  document.querySelectorAll('.nav-btn[data-section]').forEach(button => {
-    button.classList.toggle('active', button.dataset.section === sectionName);
-  });
-
-  document.getElementById('pageTitle').textContent = titles[sectionName] || 'Dashboard';
+function showSection(name){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(name)?.classList.add('active');
+  document.querySelectorAll('.nav-btn[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===name));
+  document.getElementById('pageTitle').textContent=titles[name]||'Dashboard';
   document.getElementById('sidebar').classList.remove('open');
+  if(name==='orders') loadOrders();
+  if(name==='services') loadServices();
+}
+document.querySelectorAll('.nav-btn[data-section]').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.section)));
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+
+function escapeHTML(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-document.querySelectorAll('.nav-btn[data-section]').forEach(button => {
-  button.addEventListener('click', () => showSection(button.dataset.section));
-});
+function serviceIcon(platform){return icons[platform]||'✨';}
 
-document.getElementById('menuToggle').addEventListener('click', () => {
-  document.getElementById('sidebar').classList.toggle('open');
-});
+function serviceCard(service,compact=false){
+  const active=service.is_active===true;
+  return `<div class="service-card">
+    <div class="service-icon">${serviceIcon(service.platform)}</div>
+    <h3>${escapeHTML(service.name)}</h3>
+    <p>${escapeHTML(service.description||'Promotion and advertising support for your brand.')}</p>
+    ${active?'<button class="btn btn-primary" onclick="openOrderForm(\''+service.id+'\')">Request service</button>':'<button class="btn btn-light" disabled>Coming soon</button>'}
+  </div>`;
+}
+
+async function loadServices(){
+  const grid=document.getElementById('servicesGrid');
+  const home=document.getElementById('homeServices');
+  const {data,error}=await client.from('services').select('id,name,platform,description,price,currency,pricing_type,is_active').eq('is_active',true).order('name');
+  if(error){
+    grid.innerHTML='<div class="panel"><p>We could not load the service catalogue. Please refresh and try again.</p></div>';
+    home.innerHTML='';
+    return;
+  }
+  serviceCache=data||[];
+  if(!serviceCache.length){
+    grid.innerHTML='<div class="panel" style="grid-column:1/-1"><div class="empty-state"><div class="empty-icon">🚀</div><h4>Services are being prepared</h4><p>Our promotion services are being configured. Please check back soon. Your account is ready.</p></div></div>';
+    home.innerHTML='<div class="service-card"><div class="service-icon">✨</div><h3>New services coming soon</h3><p>Our catalogue will appear here as soon as services are activated.</p><button class="btn btn-light" disabled>Coming soon</button></div>';
+    return;
+  }
+  grid.innerHTML=serviceCache.map(s=>serviceCard(s)).join('');
+  home.innerHTML=serviceCache.slice(0,3).map(s=>serviceCard(s,true)).join('');
+}
+
+function openOrderForm(serviceId){
+  const service=serviceCache.find(s=>s.id===serviceId);
+  if(!service)return;
+  const old=document.getElementById('orderFormPanel');
+  if(old)old.remove();
+  const panel=document.createElement('div');
+  panel.className='panel';
+  panel.id='orderFormPanel';
+  panel.innerHTML=`
+    <div class="panel-heading"><div><h3>Request ${escapeHTML(service.name)}</h3><p>Submit your details for review.</p></div><button class="btn btn-light" onclick="document.getElementById('orderFormPanel').remove()">Close</button></div>
+    <form id="serviceOrderForm">
+      <div class="field"><label for="socialLink">Your social media profile or page link *</label><input id="socialLink" type="url" placeholder="https://..." required></div>
+      <div class="field"><label for="targetLink">Content or campaign link (optional)</label><input id="targetLink" type="url" placeholder="https://..."></div>
+      <div class="field"><label for="quantity">Quantity or campaign size (optional)</label><input id="quantity" type="number" min="1" step="1" placeholder="Enter if applicable"></div>
+      <div class="field"><label for="instructions">Campaign requirements</label><textarea id="instructions" placeholder="Tell us what you want to promote and your goals..."></textarea></div>
+      <button class="btn btn-primary" id="submitOrderButton" type="submit">Submit request</button>
+      <div class="form-message" id="orderMessage" role="status"></div>
+    </form>`;
+  document.getElementById('services').appendChild(panel);
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('serviceOrderForm').addEventListener('submit',e=>submitOrder(e,service));
+}
+
+async function submitOrder(event,service){
+  event.preventDefault();
+  const button=document.getElementById('submitOrderButton');
+  const message=document.getElementById('orderMessage');
+  const socialLink=document.getElementById('socialLink').value.trim();
+  const targetLink=document.getElementById('targetLink').value.trim();
+  const quantityValue=document.getElementById('quantity').value;
+  const instructions=document.getElementById('instructions').value.trim();
+  if(!socialLink){message.style.color='#c0392b';message.textContent='Please enter your social media link.';return;}
+  button.disabled=true;
+  button.textContent='Submitting...';
+  message.textContent='';
+  const {error}=await client.from('service_orders').insert({
+    user_id:currentUser.id,
+    service_id:service.id,
+    social_link:socialLink,
+    target_link:targetLink||null,
+    requested_quantity:quantityValue?Number(quantityValue):null,
+    instructions:instructions||null,
+    status:'pending'
+  });
+  if(error){
+    message.style.color='#c0392b';
+    message.textContent='Your request could not be submitted. Please try again. '+error.message;
+    button.disabled=false;
+    button.textContent='Submit request';
+    return;
+  }
+  message.style.color='#159b72';
+  message.textContent='Your request has been submitted successfully. It is awaiting review.';
+  button.textContent='Request submitted';
+  document.getElementById('serviceOrderForm').reset();
+  await loadOrders();
+  await updateOrderCount();
+}
+
+async function loadOrders(){
+  const list=document.getElementById('ordersList');
+  list.innerHTML='<div class="empty-state"><div class="empty-icon">⏳</div><h4>Loading your orders...</h4></div>';
+  const {data,error}=await client.from('service_orders')
+    .select('id,service_id,social_link,status,created_at,requested_quantity,service:services(name,platform)')
+    .eq('user_id',currentUser.id)
+    .order('created_at',{ascending:false});
+  if(error){
+    list.innerHTML='<div class="empty-state"><h4>Unable to load orders</h4><p>Please refresh the page and try again.</p></div>';
+    return;
+  }
+  if(!data||!data.length){
+    list.innerHTML='<div class="empty-state"><div class="empty-icon">📦</div><h4>No orders yet</h4><p>Your submitted service orders and their progress will appear here.</p></div>';
+    return;
+  }
+  list.innerHTML=data.map(order=>{
+    const serviceName=order.service?.name||'Promotion service';
+    const date=new Date(order.created_at).toLocaleDateString();
+    return `<div class="order-item"><div class="order-top"><div><h4>${escapeHTML(serviceName)}</h4><p>Submitted ${escapeHTML(date)} · Request ID: ${escapeHTML(order.id.slice(0,8).toUpperCase())}</p></div><span class="order-status">${escapeHTML(order.status.replaceAll('_',' '))}</span></div><p style="margin-top:8px">Social link: ${escapeHTML(order.social_link)}</p>${order.requested_quantity?`<p>Requested quantity: ${escapeHTML(order.requested_quantity)}</p>`:''}</div>`;
+  }).join('');
+}
+
+async function updateOrderCount(){
+  const {count,error}=await client.from('service_orders').select('id',{count:'exact',head:true}).eq('user_id',currentUser.id);
+  if(!error)document.getElementById('totalOrders').textContent=count||0;
+}
 
 async function loadDashboard(){
-  const {data:{session},error} = await client.auth.getSession();
-
-  if(error || !session){
-    window.location.replace('/auth.html');
-    return;
-  }
-
-  const user = session.user;
-  let fullName = user.user_metadata?.full_name || user.user_metadata?.name || '';
-
-  const {data:profile} = await client
-    .from('profiles')
-    .select('full_name,email')
-    .eq('id',user.id)
-    .maybeSingle();
-
-  if(profile?.full_name) fullName = profile.full_name;
-  if(!fullName) fullName = user.email?.split('@')[0] || 'Customer';
-
-  const email = profile?.email || user.email || '';
-  const initial = fullName.trim().charAt(0).toUpperCase() || 'B';
-
-  document.getElementById('welcomeName').textContent = fullName;
-  document.getElementById('headerName').textContent = fullName;
-  document.getElementById('headerEmail').textContent = email;
-  document.getElementById('avatar').textContent = initial;
-  document.getElementById('profileName').textContent = fullName;
-  document.getElementById('profileEmail').textContent = email;
-  document.getElementById('profileId').textContent = user.id;
-
-  document.getElementById('loading').style.display = 'none';
-  document.getElementById('appContent').style.display = 'flex';
+  const {data:{session},error}=await client.auth.getSession();
+  if(error||!session){window.location.replace('/auth.html');return;}
+  currentUser=session.user;
+  let fullName=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||'';
+  const {data:profile}=await client.from('profiles').select('full_name,email').eq('id',currentUser.id).maybeSingle();
+  if(profile?.full_name)fullName=profile.full_name;
+  if(!fullName)fullName=currentUser.email?.split('@')[0]||'Customer';
+  const email=profile?.email||currentUser.email||'';
+  document.getElementById('welcomeName').textContent=fullName;
+  document.getElementById('headerName').textContent=fullName;
+  document.getElementById('headerEmail').textContent=email;
+  document.getElementById('avatar').textContent=fullName.trim().charAt(0).toUpperCase()||'B';
+  document.getElementById('profileName').textContent=fullName;
+  document.getElementById('profileEmail').textContent=email;
+  document.getElementById('profileId').textContent=currentUser.id;
+  document.getElementById('loading').style.display='none';
+  document.getElementById('appContent').style.display='flex';
+  await Promise.all([loadServices(),loadOrders(),updateOrderCount()]);
 }
 
-document.getElementById('logoutButton').addEventListener('click', async () => {
-  const button = document.getElementById('logoutButton');
-  button.disabled = true;
-  button.innerHTML = '<span class="nav-icon">…</span> Logging out';
-
-  const {error} = await client.auth.signOut();
-
-  if(error){
-    alert('Unable to log out. Please try again.');
-    button.disabled = false;
-    button.innerHTML = '<span class="nav-icon">↪</span> Log Out';
-    return;
-  }
-
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+  const button=document.getElementById('logoutButton');
+  button.disabled=true;
+  button.innerHTML='<span class="nav-icon">…</span> Logging out';
+  const {error}=await client.auth.signOut();
+  if(error){alert('Unable to log out. Please try again.');button.disabled=false;button.innerHTML='<span class="nav-icon">↪</span> Log Out';return;}
   window.location.replace('/auth.html');
 });
 
