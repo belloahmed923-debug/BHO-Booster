@@ -83,10 +83,23 @@ button{cursor:pointer}
 .order-item h4{font-size:14px;margin-bottom:5px}
 .order-item p{font-size:11px;color:var(--muted);line-height:1.6}
 .order-status{font-size:10px;font-weight:800;text-transform:uppercase;background:#fff4df;color:#9a6a10;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.wallet-balance{background:linear-gradient(120deg,#14294f,#294c91);color:white;border-radius:15px;padding:25px;margin-bottom:20px}
+.wallet-balance .stat-label{color:#c7d5f3}
+.wallet-balance .stat-value{font-size:34px;margin-top:12px}
+.wallet-meta{font-size:12px;color:#d0dcf4;margin-top:8px}
+.wallet-lock{background:#fff7e8;border:1px solid #f2dfb7;color:#89631e;padding:15px;border-radius:10px;font-size:12px;line-height:1.7;margin-bottom:20px}
+.wallet-table{width:100%;border-collapse:collapse;font-size:12px}
+.wallet-table th,.wallet-table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border)}
+.wallet-table th{color:var(--muted)}
+.wallet-table td{overflow-wrap:anywhere}
+.wallet-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff4df;color:#956b1a;font-size:10px;font-weight:800;text-transform:uppercase}
+.wallet-status.approved{background:#e6f7f0;color:#13845f}
+.wallet-status.rejected{background:#fff0f1;color:#bd4d5b}
+.table-wrap{width:100%;overflow-x:auto}
 #loading{padding:100px 20px;text-align:center;color:var(--muted);font-size:14px}
 #appContent{display:none}
 @media(max-width:950px){.services-grid{grid-template-columns:repeat(2,1fr)}.content{padding:28px 23px}.topbar{padding:0 23px}}
-@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{height:68px;padding:0 17px}.content{padding:25px 16px 40px}.stats{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:23px}.user-email{display:none}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{height:68px;padding:0 17px}.content{padding:25px 16px 40px}.stats{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:23px}.user-email{display:none}.wallet-table{min-width:570px}}
 </style>
 </head>
 <body>
@@ -129,7 +142,7 @@ button{cursor:pointer}
   </div>
   <div class="stats">
     <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Orders</span><span class="stat-icon">▤</span></div><div class="stat-value" id="totalOrders">0</div><div class="stat-note">Your submitted orders</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-label">Wallet Balance</span><span class="stat-icon">◈</span></div><div class="stat-value">₦0.00</div><div class="stat-note">Wallet not yet activated</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">Wallet Balance</span><span class="stat-icon">◈</span></div><div class="stat-value" id="overviewWalletBalance">₦0.00</div><div class="stat-note">Verified available balance</div></div>
     <div class="stat-card"><div class="stat-top"><span class="stat-label">Account Status</span><span class="stat-icon">✓</span></div><div class="stat-value" style="font-size:21px;color:var(--green)">Active</div><div class="stat-note">Your account is connected</div></div>
   </div>
   <div class="panel">
@@ -145,9 +158,7 @@ button{cursor:pointer}
 <section id="services" class="section">
   <div class="welcome"><div><h1>Available Services</h1><p>Explore promotion and advertising solutions.</p></div></div>
   <div class="notice">Only services activated by BHO BOOSTER will be available for requests. Pricing and campaign details will be confirmed before any paid work begins.</div>
-  <div class="services-grid" id="servicesGrid">
-    <div class="panel">Loading service catalogue...</div>
-  </div>
+  <div class="services-grid" id="servicesGrid"><div class="panel">Loading service catalogue...</div></div>
 </section>
 
 <section id="orders" class="section">
@@ -156,14 +167,27 @@ button{cursor:pointer}
 </section>
 
 <section id="wallet" class="section">
-  <div class="welcome"><div><h1>My Wallet</h1><p>Manage your account funds.</p></div></div>
-  <div class="notice">Wallet deposits and withdrawals are not active yet. Your balance will only change after a verified transaction.</div>
-  <div class="panel"><div class="stat-label">Available Balance</div><div class="stat-value">₦0.00</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Your wallet is ready for future activation.</p></div>
+  <div class="welcome"><div><h1>My Wallet</h1><p>View your available funds and deposit activity.</p></div></div>
+  <div class="wallet-balance">
+    <div class="stat-label">AVAILABLE BALANCE</div>
+    <div class="stat-value" id="walletBalance">₦0.00</div>
+    <div class="wallet-meta">Only verified payments are added to your wallet.</div>
+  </div>
+  <div class="wallet-lock"><strong>Bank transfer deposits are not open yet.</strong><br>Official BHO BOOSTER bank details have not been published. Please do not transfer money or submit payment references until the deposit facility is enabled.</div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Make a Deposit</h3><p>Deposit requests will open when official payment details are configured.</p></div></div>
+    <div class="field"><label>Deposit amount (NGN)</label><input type="number" min="100" placeholder="Deposit facility not available" disabled></div>
+    <button class="btn btn-primary" disabled>Deposits temporarily unavailable</button>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Deposit Requests</h3><p>Track the status of your submitted deposit requests.</p></div></div>
+    <div id="depositHistory"><div class="empty-state"><h4>Loading deposit history...</h4></div></div>
+  </div>
 </section>
 
 <section id="transactions" class="section">
-  <div class="welcome"><div><h1>Transactions</h1><p>Review your payment and wallet history.</p></div></div>
-  <div class="panel"><div class="empty-state"><div class="empty-icon">↔</div><h4>No transactions yet</h4><p>Your verified payments and wallet transactions will appear here.</p></div></div>
+  <div class="welcome"><div><h1>Transactions</h1><p>Review your verified wallet credits and debits.</p></div></div>
+  <div class="panel"><div id="transactionHistory"><div class="empty-state"><div class="empty-icon">↔</div><h4>Loading transactions...</h4></div></div></div>
 </section>
 
 <section id="profile" class="section">
@@ -198,8 +222,10 @@ function showSection(name){
   document.querySelectorAll('.nav-btn[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===name));
   document.getElementById('pageTitle').textContent=titles[name]||'Dashboard';
   document.getElementById('sidebar').classList.remove('open');
-  if(name==='orders') loadOrders();
-  if(name==='services') loadServices();
+  if(name==='orders')loadOrders();
+  if(name==='services')loadServices();
+  if(name==='wallet')loadWallet();
+  if(name==='transactions')loadTransactions();
 }
 document.querySelectorAll('.nav-btn[data-section]').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.section)));
 document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -207,8 +233,10 @@ document.getElementById('menuToggle').addEventListener('click',()=>document.getE
 function escapeHTML(value){
   return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function serviceIcon(platform){return icons[platform]||'✨';}
+function walletMoney(value){
+  return '₦'+Number(value||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
 
 function serviceCard(service,compact=false){
   const active=service.is_active===true;
@@ -325,6 +353,61 @@ async function updateOrderCount(){
   if(!error)document.getElementById('totalOrders').textContent=count||0;
 }
 
+async function loadWallet(){
+  const balanceResult=await client.from('wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();
+  if(balanceResult.error){
+    console.error('Wallet balance could not be loaded:',balanceResult.error.message);
+    document.getElementById('walletBalance').textContent='Unavailable';
+    document.getElementById('overviewWalletBalance').textContent='Unavailable';
+  }else{
+    const balance=Number(balanceResult.data?.balance||0);
+    document.getElementById('walletBalance').textContent=walletMoney(balance);
+    document.getElementById('overviewWalletBalance').textContent=walletMoney(balance);
+  }
+
+  const result=await client.from('wallet_deposit_requests')
+    .select('id,amount,payment_reference,status,created_at')
+    .eq('user_id',currentUser.id)
+    .order('created_at',{ascending:false});
+
+  const box=document.getElementById('depositHistory');
+  if(result.error){
+    console.error('Deposit history:',result.error.message);
+    box.innerHTML='<div class="empty-state"><h4>Unable to load deposit history</h4><p>Please refresh and try again.</p></div>';
+    return;
+  }
+  if(!result.data?.length){
+    box.innerHTML='<div class="empty-state"><h4>No deposit requests yet</h4><p>Your deposit requests will appear here when the deposit facility is available.</p></div>';
+    return;
+  }
+
+  box.innerHTML='<div class="table-wrap"><table class="wallet-table"><thead><tr><th>Amount</th><th>Reference</th><th>Status</th><th>Date</th></tr></thead><tbody>'+
+    result.data.map(x=>'<tr><td>'+walletMoney(x.amount)+'</td><td>'+escapeHTML(x.payment_reference)+'</td><td><span class="wallet-status '+escapeHTML(x.status)+'">'+escapeHTML(x.status)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString()+'</td></tr>').join('')+
+    '</tbody></table></div>';
+}
+
+async function loadTransactions(){
+  const box=document.getElementById('transactionHistory');
+  const result=await client.from('wallet_transactions')
+    .select('id,transaction_type,amount,description,created_at')
+    .eq('user_id',currentUser.id)
+    .order('created_at',{ascending:false});
+
+  if(result.error){
+    console.error('Transactions:',result.error.message);
+    box.innerHTML='<div class="empty-state"><h4>Unable to load transactions</h4><p>Please refresh and try again.</p></div>';
+    return;
+  }
+  if(!result.data?.length){
+    box.innerHTML='<div class="empty-state"><div class="empty-icon">↔</div><h4>No transactions yet</h4><p>Your verified wallet credits and debits will appear here.</p></div>';
+    return;
+  }
+
+  box.innerHTML='<div class="table-wrap"><table class="wallet-table"><thead><tr><th>Type</th><th>Amount</th><th>Description</th><th>Date</th></tr></thead><tbody>'+
+    result.data.map(x=>'<tr><td>'+escapeHTML(x.transaction_type)+'</td><td>'+walletMoney(x.amount)+'</td><td>'+escapeHTML(x.description||'Wallet transaction')+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td></tr>').join('')+
+    '</tbody></table></div>';
+}
+
 async function loadDashboard(){
   const {data:{session},error}=await client.auth.getSession();
   if(error||!session){window.location.replace('/auth.html');return;}
@@ -343,7 +426,7 @@ async function loadDashboard(){
   document.getElementById('profileId').textContent=currentUser.id;
   document.getElementById('loading').style.display='none';
   document.getElementById('appContent').style.display='flex';
-  await Promise.all([loadServices(),loadOrders(),updateOrderCount()]);
+  await Promise.all([loadServices(),loadOrders(),updateOrderCount(),loadWallet(),loadTransactions()]);
 }
 
 document.getElementById('logoutButton').addEventListener('click',async()=>{
