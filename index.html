@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="BHO BOOSTER helps creators and businesses grow their online presence through social media marketing, advertising and digital promotion.">
+  <title>BHO BOOSTER | Grow Your Digital Presence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080b18;
+      --panel: #11172b;
+      --panel2: #151e38;
+      --blue: #5577ff;
+      --purple: #9b6cff;
+      --cyan: #39d7e8;
+      --text: #f5f7ff;
+      --muted: #a2abc3;
+      --line: rgba(255,255,255,.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      text-align: center;
+      color: #c8d2ff;
+      font-size: 12px;
+      letter-spacing: .4px;
+      background: rgba(85,119,255,.08);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,11,24,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--blue); }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #c0c8df;
+      font-size: 14px;
+    }
+
+    .navlinks a:hover { color: white; }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(110deg, var(--blue), var(--purple));
+      color: white;
+      box-shadow: 0 8px 28px rgba(85,119,255,.22);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      color: white;
+      background: transparent;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      color: white;
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 105px 0 85px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      right: -130px;
+      top: -170px;
+      background: radial-gradient(circle, rgba(85,119,255,.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 55px;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(85,119,255,.35);
+      background: rgba(85,119,255,.1);
+      border-radius: 30px;
+      color: #b9c7ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.13;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 69px);
+      letter-spacing: -3px;
+      margin: 23px 0;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #6e91ff, #b58aff, #43d8e9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 560px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .hero-note {
+      margin-top: 25px;
+      color: #8994b1;
+      font-size: 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #192449, #11172b 70%);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+      position: relative;
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .dashboard-top small { color: var(--muted); }
+
+    .live {
+      font-size: 11px;
+      color: #6ce5b1;
+      background: rgba(108,229,177,.1);
+      padding: 6px 10px;
+      border-radius: 20px;
+    }
+
+    .growth-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+
+    .growth-label { color: var(--muted); font-size: 13px; }
+
+    .chart {
+      height: 135px;
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      padding-top: 20px;
+      margin: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #8c76ff, #426bff);
+      min-height: 20px;
+      opacity: .9;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-stat {
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .mini-stat strong { display: block; font-size: 17px; }
+    .mini-stat span { color: var(--muted); font-size: 11px; }
+
+    .trust-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 25px 0;
+      background: rgba(255,255,255,.018);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .trust-item strong { display: block; font-size: 14px; }
+    .trust-item span { color: var(--muted); font-size: 12px; }
+
+    section { padding: 85px 0; }
+
+    .section-heading {
+      max-width: 650px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -1.5px;
+      margin: 13px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(110,145,255,.5);
+      background: #141d36;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(85,119,255,.14);
+      font-size: 23px;
+      margin-bottom: 19px;
+    }
+
+    .service-card h3 { font-size: 19px; margin-bottom: 10px; }
+    .service-card p { color: var(--muted); font-size: 13px; min-height: 62px; }
+    .service-link { display: inline-block; color: #91aaff; font-size: 13px; font-weight: 700; margin-top: 17px; }
+
+    .promo {
+      background: linear-gradient(115deg, #182b62, #34245f 65%, #172b4c);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .promo h2 { font-size: clamp(27px, 4vw, 39px); margin-bottom: 12px; }
+    .promo p { color: #d0d8f5; max-width: 600px; font-size: 14px; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      padding: 25px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 16px;
+    }
+
+    .step-number {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      background: rgba(85,119,255,.17);
+      color: #9bb0ff;
+      border-radius: 10px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .step h3 { font-size: 18px; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 13px; }
+
+    .bottom-cta {
+      text-align: center;
+      padding: 65px 25px;
+      border-radius: 23px;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle at top, rgba(85,119,255,.2), transparent 65%), var(--panel);
+    }
+
+    .bottom-cta h2 { font-size: clamp(30px, 4vw, 43px); margin-bottom: 15px; }
+    .bottom-cta p { color: var(--muted); margin: 0 auto 25px; max-width: 550px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero { padding: 75px 0 65px; }
+      .hero-card { max-width: 550px; width: 100%; margin: auto; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 22px 5%;
+        background: #0d1225;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .navlinks.show { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-actions .btn-outline { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .logo { font-size: 20px; }
+      .navbar { min-height: 68px; }
+      .navlinks { top: 68px; }
+      h1 { letter-spacing: -2px; }
+      .hero-copy { font-size: 15px; }
+      .hero-buttons .btn { width: 100%; }
+      .hero-card { padding: 20px; }
+      .growth-number { font-size: 35px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 17px; }
+      .services-grid, .steps-grid { grid-template-columns: 1fr; }
+      .service-card p { min-height: auto; }
+      .promo { padding: 30px 23px; flex-direction: column; align-items: flex-start; }
+      .promo .btn { width: 100%; }
+      section { padding: 65px 0; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    Your brand deserves to be seen. Let's grow it the right way.
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">BHO <span>BOOSTER.</span></a>
+
+      <nav class="navlinks" id="navlinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#login" class="btn btn-outline">Log In</a>
+        <a href="#services" class="btn btn-primary">Get Started</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">✦ Your digital growth partner</div>
+          <h1>Make Your Brand <span class="gradient-text">Impossible to Ignore.</span></h1>
+          <p class="hero-copy">
+            Take your online presence to the next level. BHO BOOSTER connects creators,
+            entrepreneurs and businesses with smart social media marketing and digital
+            advertising solutions.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#services" class="btn btn-primary">Explore Services →</a>
+            <a href="#how" class="btn btn-outline">How It Works</a>
+          </div>
+
+          <div class="hero-note">Smart promotion. Real strategy. Better visibility.</div>
+        </div>
+
+        <div class="hero-card">
+          <div class="dashboard-top">
+            <div>
+              <strong>Growth Overview</strong><br>
+              <small>Your digital journey starts here</small>
+            </div>
+            <span class="live">● READY TO GROW</span>
+          </div>
+
+          <div class="growth-label">Your next big opportunity</div>
+          <div class="growth-number">GO <span class="gradient-text">BIGGER.</span></div>
+          <div class="growth-label">Build visibility across the platforms that matter.</div>
+
+          <div class="chart" aria-label="Decorative growth chart">
+            <div class="bar" style="height:28%"></div>
+            <div class="bar" style="height:42%"></div>
+            <div class="bar" style="height:36%"></div>
+            <div class="bar" style="height:57%"></div>
+            <div class="bar" style="height:49%"></div>
+            <div class="bar" style="height:76%"></div>
+            <div class="bar" style="height:92%"></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong>📱 Social Media</strong>
+              <span>Reach your audience</span>
+            </div>
+            <div class="mini-stat">
+              <strong>🚀 Advertising</strong>
+              <span>Promote your business</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>🎯 Targeted Promotion</strong>
+          <span>Reach the right audience</span>
+        </div>
+        <div class="trust-item">
+          <strong>📊 Smart Strategies</strong>
+          <span>Make informed decisions</span>
+        </div>
+        <div class="trust-item">
+          <strong>🤝 Human Support</strong>
+          <span>Help when you need it</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">What we do</div>
+          <h2>Everything Your Brand Needs to <span class="gradient-text">Grow.</span></h2>
+          <p>Choose the digital marketing solution that matches your goals. More services and packages will be available in your customer dashboard.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">📸</div>
+            <h3>Instagram Promotion</h3>
+            <p>Build awareness, reach new audiences and promote your Instagram content with strategic campaigns.</p>
+            <a href="#login" class="service-link">Explore service →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🎵</div>
+            <h3>TikTok Marketing</h3>
+            <p>Give your videos and brand campaigns more visibility through targeted TikTok promotion.</p>
+            <a href="#login" class="service-link">Explore service →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▶️</div>
+            <h3>YouTube Promotion</h3>
+            <p>Promote your videos, channel and original content to audiences interested in your niche.</p>
+            <a href="#login" class="service-link">Explore service →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📢</div>
+            <h3>Facebook Advertising</h3>
+            <p>Plan advertising campaigns designed to introduce your products and services to potential customers.</p>
+            <a href="#login" class="service-link">Explore service →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">💼</div>
+            <h3>Business Promotion</h3>
+            <p>Put your business in front of more people with practical digital visibility campaigns.</p>
+            <a href="#login" class="service-link">Explore service →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">💡</div>
+            <h3>Content & Growth Strategy</h3>
+            <p>Get guidance on content planning, audience engagement and building a stronger online presence.</p>
+            <a href="#login" class="service-link">Explore service →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="promo">
+          <div>
+            <h2>Your Business Has Potential.<br>Let's Put It in the Spotlight.</h2>
+            <p>Whether you're a content creator, small business owner, artist or growing brand, BHO BOOSTER is built to help you take the next step online.</p>
+          </div>
+          <a href="#login" class="btn btn-primary">Start Your Journey →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Simple process</div>
+          <h2>How It <span class="gradient-text">Works.</span></h2>
+          <p>Getting started with BHO BOOSTER will be simple and straightforward.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number">01</div>
+            <h3>Create Your Account</h3>
+            <p>Register to access your personal customer dashboard and available services.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <h3>Choose Your Service</h3>
+            <p>Select a promotion or advertising service that suits your business goals.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <h3>Track Your Progress</h3>
+            <p>Manage your requests and follow updates from your customer dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="login">
+      <div class="container">
+        <div class="bottom-cta">
+          <div class="eyebrow">Your next move starts here</div>
+          <h2>Ready to <span class="gradient-text">Boost Your Brand?</span></h2>
+          <p>Join BHO BOOSTER and get ready to manage your digital promotion from one place.</p>
+          <a href="mailto:hello@bhobooster.com?subject=BHO%20BOOSTER%20Account%20Enquiry" class="btn btn-primary">Contact Us to Get Started →</a>
+          <p style="font-size:11px;margin-top:15px;margin-bottom:0;">Customer registration and dashboard access are coming soon.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <a href="#" class="logo">BHO <span>BOOSTER.</span></a>
+        <div style="margin-top:8px;">© <span id="year"></span> BHO BOOSTER. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="mailto:hello@bhobooster.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navlinks = document.getElementById('navlinks');
+
+    menuToggle.addEventListener('click', () => {
+      navlinks.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.navlinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        navlinks.classList.remove('show');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
