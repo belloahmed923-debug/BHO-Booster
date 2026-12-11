@@ -1,0 +1,21 @@
+
+{
+  "id": "/",
+  "name": "BHO BOOSTER",
+  "short_name": "BHO BOOSTER",
+  "description": "BHO BOOSTER mobile portal",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080b18",
+  "theme_color": "#080b18",
+  "icons": [
+    {
+      "src": "/icons/bho-booster.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
